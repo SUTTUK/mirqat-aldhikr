@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f4c3a" />
+<title>مِرقاة الذكر — متابعة تسميع القرآن الكريم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg-main: #f6f3ec;
+--bg-card: #ffffff;
+--bg-soft: #eef3f0;
+--text-main: #13221d;
+--text-muted: #52655e;
+--primary: #0f4c3a;
+--primary-dark: #093528;
+--accent: #b88a2d;
+--accent-soft: #fbf4e4;
+--border: #dce4df;
+--ok: #157347;
+--warn: #9c6200;
+--bad: #b42318;
+--shadow: 0 10px 28px rgba(15, 76, 58, 0.08);
+}
+
+body.dark {
+--bg-main: #0c1512;
+--bg-card: #14221d;
+--bg-soft: #1b2d27;
+--text-main: #eef4f1;
+--text-muted: #9eb2aa;
+--primary: #258969;
+--primary-dark: #18644c;
+--accent: #d4a644;
+--accent-soft: #262114;
+--border: #253b33;
+--ok: #38b279;
+--warn: #e09f24;
+--bad: #e5534b;
+--shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+margin: 0;
+font-family: "Cairo", sans-serif;
+background-color: var(--bg-main);
+background-image: radial-gradient(circle at 20% 20%, rgba(184, 138, 45, 0.07) 0, transparent 35%),
+radial-gradient(circle at 80% 10%, rgba(15, 76, 58, 0.08) 0, transparent 40%);
+color: var(--text-main);
+line-height: 1.65;
+min-height: 100vh;
+}
+
+.quran-font { font-family: "Amiri", serif; }
+
+header {
+background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+color: #fff;
+padding: 18px 20px;
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+position: sticky;
+top: 0;
+z-index: 20;
+}
+
+.header-inner {
+max-width: 1180px;
+margin: 0 auto;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.brand-icon {
+width: 46px;
+height: 46px;
+border-radius: 14px;
+background: rgba(255, 255, 255, 0.14);
+border: 1px solid rgba(255, 255, 255, 0.25);
+display: grid;
+place-items: center;
+font-size: 22px;
+}
+
+.brand h1 {
+margin: 0;
+font-size: 1.35rem;
+font-weight: 800;
+}
+
+.brand p {
+margin: 0;
+font-size: 0.85rem;
+opacity: 0.9;
+}
+
+.toolbar {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+button, input, select, textarea {
+font-family: "Cairo", sans-serif;
+font-size: 0.92rem;
+}
+
+.btn {
+border: 1px solid transparent;
+border-radius: 10px;
+padding: 8px 14px;
+cursor: pointer;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+transition: 0.2s ease;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #fff;
+}
+
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-accent {
+background: var(--accent);
+color: #fff;
+}
+
+.btn-light {
+background: rgba(255, 255, 255, 0.15);
+color: #fff;
+border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-soft {
+background: var(--bg-soft);
+color: var(--text-main);
+border-color: var(--border);
+}
+
+.btn-danger {
+background: transparent;
+color: var(--bad);
+border-color: rgba(180, 35, 24, 0.3);
+}
+
+.container {
+max-width: 1180px;
+margin: 22px auto;
+padding: 0 16px 40px;
+}
+
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 14px;
+margin-bottom: 20px;
+}
+
+.stat-card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 16px;
+box-shadow: var(--shadow);
+}
+
+.stat-card .label {
+color: var(--text-muted);
+font-size: 0.85rem;
+}
+
+.stat-card .value {
+font-size: 1.55rem;
+font-weight: 800;
+color: var(--primary);
+margin-top: 4px;
+}
+
+.main-grid {
+display: grid;
+grid-template-columns: 320px 1fr;
+gap: 18px;
+align-items: start;
+}
+
+@media (max-width: 900px) {
+.main-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 18px;
+padding: 18px;
+box-shadow: var(--shadow);
+margin-bottom: 16px;
+}
+
+.card-title {
+margin: 0 0 14px;
+font-size: 1.08rem;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+}
+
+.student-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+max-height: 430px;
+overflow-y: auto;
+}
+
+.student-item {
+padding: 10px 12px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: var(--bg-soft);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+cursor: pointer;
+transition: 0.18s;
+}
+
+.student-item.active {
+background: var(--primary);
+color: #fff;
+border-color: var(--primary);
+}
+
+.student-item.active small { color: rgba(255, 255, 255, 0.85); }
+
+.student-item small {
+display: block;
+color: var(--text-muted);
+font-size: 0.78rem;
+}
+
+.form-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+margin-bottom: 12px;
+}
+
+label {
+display: block;
+font-size: 0.86rem;
+font-weight: 700;
+margin-bottom: 5px;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 9px 12px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--bg-soft);
+color: var(--text-main);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.9rem;
+}
+
+th, td {
+padding: 10px;
+border-bottom: 1px solid var(--border);
+text-align: right;
+}
+
+th {
+background: var(--bg-soft);
+font-weight: 800;
+}
+
+.badge {
+padding: 3px 9px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 700;
+display: inline-block;
+}
+
+.badge-ok { background: rgba(21, 115, 71, 0.14); color: var(--ok); }
+.badge-warn { background: rgba(156, 98, 0, 0.14); color: var(--warn); }
+.badge-bad { background: rgba(180, 35, 24, 0.14); color: var(--bad); }
+
+.toast {
+position: fixed;
+bottom: 20px;
+left: 20px;
+background: var(--primary-dark);
+color: #fff;
+padding: 10px 16px;
+border-radius: 12px;
+font-weight: 700;
+box-shadow: var(--shadow);
+opacity: 0;
+pointer-events: none;
+transform: translateY(10px);
+transition: 0.25s;
+z-index: 50;
+}
+
+.toast.show {
+opacity: 1;
+transform: translateY(0);
+}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="brand">
+<div class="brand-icon quran-font">۞</div>
+<div>
+<h1 class="quran-font">مِرقاة الذكر</h1>
+<p>متابعة تسميع القرآن الكريم ورصد الإتقان والدرجات (114 سورة)</p>
+</div>
+</div>
+<div class="toolbar">
+<button class="btn btn-light" onclick="exportData()">تصدير نسخة</button>
+<button class="btn btn-light" onclick="document.getElementById('importFile').click()">استيراد نسخة</button>
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+<button class="btn btn-light" onclick="toggleTheme()">الوضع الليلي / النهاري</button>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="label">عدد الطلاب المسجلين</div>
+<div class="value" id="statStudents">0</div>
+</div>
+<div class="stat-card">
+<div class="label">إجمالي التسميعات</div>
+<div class="value" id="statRecitations">0</div>
+</div>
+<div class="stat-card">
+<div class="label">نسبة الإتقان</div>
+<div class="value" id="statMastered">0%</div>
+</div>
+<div class="stat-card">
+<div class="label">متوسط الدرجات</div>
+<div class="value" id="statAvg">0</div>
+</div>
+</div>
+
+<div class="main-grid">
+<aside>
+<div class="card">
+<h2 class="card-title">الطلاب</h2>
+<div class="form-row">
+<input type="text" id="newStudentName" placeholder="اسم الطالب الجديد..." onkeydown="if(event.key==='Enter') addStudent()" />
+<button class="btn btn-primary" onclick="addStudent()">إضافة</button>
+</div>
+<div class="student-list" id="studentList"></div>
+</div>
+
+<div class="card">
+<h2 class="card-title">تقرير الطالب المحدد</h2>
+<p id="selectedStudentLabel" style="margin:0 0 10px; font-weight:700; color:var(--primary);"></p>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn btn-accent" onclick="shareWhatsApp()">إرسال عبر واتساب</button>
+<button class="btn btn-soft" onclick="copyReport()">نسخ التقرير</button>
+</div>
+</div>
+</aside>
+
+<main>
+<div class="card">
+<h2 class="card-title">تسجيل تسميع جديد</h2>
+<div class="form-row">
+<div>
+<label for="surahSearch">بحث عن سورة (اسم أو رقم)</label>
+<input type="text" id="surahSearch" placeholder="مثال: البقرة أو 2..." oninput="filterSurahs()" />
+</div>
+<div>
+<label for="surahSelect">السورة</label>
+<select id="surahSelect" onchange="updateVerseBounds()"></select>
+</div>
+</div>
+
+<div class="form-row">
+<div>
+<label for="fromAyah">من آية</label>
+<input type="number" id="fromAyah" min="1" value="1" />
+</div>
+<div>
+<label for="toAyah">إلى آية</label>
+<input type="number" id="toAyah" min="1" value="1" />
+</div>
+<div>
+<label for="statusSelect">حالة الإنجاز</label>
+<select id="statusSelect">
+<option value="أتقن">أتقن</option>
+<option value="أنجز ويحتاج مراجعة">أنجز ويحتاج مراجعة</option>
+<option value="لم ينجز">لم ينجز</option>
+</select>
+</div>
+</div>
+
+<div class="form-row">
+<div>
+<label for="scoreInput">الدرجة</label>
+<input type="number" id="scoreInput" step="0.5" min="0" max="100" placeholder="مثال: 9.5 أو 95" />
+</div>
+<div>
+<label for="maxScoreSelect">الدرجة العظمى</label>
+<select id="maxScoreSelect">
+<option value="10">من 10</option>
+<option value="100">من 100</option>
+</select>
+</div>
+<div>
+<label for="notesInput">ملاحظات (تجويد / حفظ / تنبيهات)</label>
+<input type="text" id="notesInput" placeholder="اختياري..." />
+</div>
+</div>
+
+<button class="btn btn-primary" onclick="addRecitation()">حفظ التسميع</button>
+</div>
+
+<div class="card">
+<h2 class="card-title">سجل تسميعات الطالب</h2>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>السورة</th>
+<th>الآيات</th>
+<th>الحالة</th>
+<th>الدرجة</th>
+<th>ملاحظات</th>
+<th>التاريخ</th>
+<th>حذف</th>
+</tr>
+</thead>
+<tbody id="recitationsBody"></tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SURAHS = [
+[1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[4,"النساء",176],[5,"المائدة",120],
+[6,"الأنعام",165],[7,"الأعراف",206],[8,"الأنفال",75],[9,"التوبة",129],[10,"يونس",109],
+[11,"هود",123],[12,"يوسف",111],[13,"الرعد",43],[14,"إبراهيم",52],[15,"الحجر",99],
+[16,"النحل",128],[17,"الإسراء",111],[18,"الكهف",110],[19,"مريم",98],[20,"طه",135],
+[21,"الأنبياء",112],[22,"الحج",78],[23,"المؤمنون",118],[24,"النور",64],[25,"الفرقان",77],
+[26,"الشعراء",227],[27,"النمل",93],[28,"القصص",88],[29,"العنكبوت",69],[30,"الروم",60],
+[31,"لقمان",34],[32,"السجدة",30],[33,"الأحزاب",73],[34,"سبأ",54],[35,"فاطر",45],
+[36,"يس",83],[37,"الصافات",182],[38,"ص",88],[39,"الزمر",75],[40,"غافر",85],
+[41,"فصلت",54],[42,"الشورى",53],[43,"الزخرف",89],[44,"الدخان",59],[45,"الجاثية",37],
+[46,"الأحقاف",35],[47,"محمد",38],[48,"الفتح",29],[49,"الحجرات",18],[50,"ق",45],
+[51,"الذاريات",60],[52,"الطور",49],[53,"النجم",62],[54,"القمر",55],[55,"الرحمن",78],
+[56,"الواقعة",96],[57,"الحديد",29],[58,"المجادلة",22],[59,"الحشر",24],[60,"الممتحنة",13],
+[61,"الصف",14],[62,"الجمعة",11],[63,"المنافقون",11],[64,"التغابن",18],[65,"الطلاق",12],
+[66,"التحريم",12],[67,"الملك",30],[68,"القلم",52],[69,"الحاقة",52],[70,"المعارج",44],
+[71,"نوح",28],[72,"الجن",28],[73,"المزمل",20],[74,"المدثر",56],[75,"القيامة",40],
+[76,"الإنسان",31],[77,"المرسلات",50],[78,"النبأ",40],[79,"النازعات",46],[80,"عبس",42],
+[81,"التكوير",29],[82,"الانفطار",19],[83,"المطففين",36],[84,"الانشقاق",25],[85,"البروج",22],
+[86,"الطارق",17],[87,"الأعلى",19],[88,"الغاشية",26],[89,"الفجر",30],[90,"البلد",20],
+[91,"الشمس",15],[92,"الليل",21],[93,"الضحى",11],[94,"الشرح",8],[95,"التين",8],
+[96,"العلق",19],[97,"القدر",5],[98,"البينة",8],[99,"الزلزلة",8],[100,"العاديات",11],
+[101,"القارعة",11],[102,"التكاثر",8],[103,"العصر",3],[104,"الهمزة",9],[105,"الفيل",5],
+[106,"قريش",4],[107,"الماعون",7],[108,"الكوثر",3],[109,"الكافرون",6],[110,"النصر",3],
+[111,"المسد",5],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]
+];
+
+const STORAGE_KEY = "mirqat_al_dhikr_v1";
+
+let state = loadState();
+
+function defaultState() {
+return {
+selectedStudentId: "s1",
+students: [
+{ id: "s1", name: "الطالب الأول" },
+{ id: "s2", name: "الطالب الثاني" }
+ ],
+recitations: []
+};
+}
+
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const parsed = JSON.parse(raw);
+if (Array.isArray(parsed.students) && parsed.students.length > 0) return parsed;
+}
+} catch (e) {}
+return defaultState();
+}
+
+function saveState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+renderAll();
+}
+
+function showToast(msg) {
+const el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.add("show");
+setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function populateSurahs(list = SURAHS) {
+const sel = document.getElementById("surahSelect");
+sel.innerHTML = "";
+list.forEach(([num, name, verses]) => {
+const opt = document.createElement("option");
+opt.value = num;
+opt.textContent = ${num}. ${name} (${verses} آية)`;
+sel.appendChild(opt);
+});
+updateVerseBounds();
+}
+
+function filterSurahs() {
+const q = document.getElementById("surahSearch").value.trim();
+if (!q) {
+populateSurahs(SURAHS);
+return;
+}
+const filtered = SURAHS.filter(([num, name]) =>
+String(num).includes(q) || name.includes(q)
+);
+populateSurahs(filtered.length ? filtered : SURAHS);
+}
+
+function updateVerseBounds() {
+const num = Number(document.getElementById("surahSelect").value || 1);
+const surah = SURAHS.find(s => s[0] === num) || SURAHS[0];
+const fromEl = document.getElementById("fromAyah");
+const toEl = document.getElementById("toAyah");
+fromEl.max = surah[2];
+toEl.max = surah[2];
+fromEl.value = 1;
+toEl.value = surah[2];
+}
+
+function addStudent() {
+const input = document.getElementById("newStudentName");
+const name = input.value.trim();
+if (!name) return showToast("اكتب اسم الطالب أولاً");
+const id = "s_" + Date.now();
+state.students.push({ id, name });
+state.selectedStudentId = id;
+input.value = "";
+saveState();
+showToast("تمت إضافة الطالب");
+}
+
+function selectStudent(id) {
+state.selectedStudentId = id;
+saveState();
+}
+
+function deleteStudent(e, id) {
+e.stopPropagation();
+if (state.students.length <= 1) return showToast("يجب بقاء طالب واحد على الأقل");
+state.students = state.students.filter(s => s.id !== id);
+state.recitations = state.recitations.filter(r => r.studentId !== id);
+if (state.selectedStudentId === id) {
+state.selectedStudentId = state.students[0].id;
+}
+saveState();
+showToast("تم حذف الطالب");
+}
+
+function addRecitation() {
+const studentId = state.selectedStudentId;
+const surahNum = Number(document.getElementById("surahSelect").value);
+const surah = SURAHS.find(s => s[0] === surahNum) || SURAHS[0];
+let fromAyah = Number(document.getElementById("fromAyah").value) || 1;
+let toAyah = Number(document.getElementById("toAyah").value) || surah[2];
+fromAyah = Math.max(1, Math.min(fromAyah, surah[2]));
+toAyah = Math.max(fromAyah, Math.min(toAyah, surah[2]));
+
+const status = document.getElementById("statusSelect").value;
+const maxScore = Number(document.getElementById("maxScoreSelect").value);
+const rawScore = document.getElementById("scoreInput").value;
+let score = rawScore === "" ? null : Number(rawScore);
+if (score !== null) {
+if (Number.isNaN(score) || score < 0 || score > maxScore) {
+return showToast(أدخل درجة صحيحة بين 0 و${maxScore}`);
+}
+}
+const notes = document.getElementById("notesInput").value.trim();
+
+state.recitations.unshift({
+id: "r_" + Date.now(),
+studentId,
+surahNum: surah[0],
+surahName: surah[1],
+fromAyah,
+toAyah,
+status,
+score,
+maxScore,
+notes,
+date: new Date().toLocaleDateString("ar-SA")
+});
+
+document.getElementById("scoreInput").value = "";
+document.getElementById("notesInput").value = "";
+saveState();
+showToast("تم حفظ التسميع");
+}
+
+function deleteRecitation(id) {
+state.recitations = state.recitations.filter(r => r.id !== id);
+saveState();
+showToast("تم حذف السجل");
+}
+
+function getStudentRecitations(studentId) {
+return state.recitations.filter(r => r.studentId === studentId);
+}
+
+function buildReportText() {
+const student = state.students.find(s => s.id === state.selectedStudentId) || state.students[0];
+const list = getStudentRecitations(student.id);
+const lines = [
+تقرير تسميع القرآن — منصة مِرقاة الذكر,
+الطالب: ${student.name},عدد التسميعات: ${list.length},
+---
+ ];
+if (!list.length) {
+lines.push("لا توجد تسميعات مسجلة حتى الآن.");
+} else {
+list.forEach((r, i) => {
+const scoreTxt = r.score !== null ? | الدرجة: ${r.score}/${r.maxScore} : "";
+const noteTxt = r.notes ? | ملاحظة: ${r.notes}: ""; lines.push(``${i + 1}. سورة ${r.surahName} (${r.fromAyah} - ${r.toAyah}) — ${r.status}${scoreTxt}${noteTxt});
+});
+}
+return lines.join("\n");
+}
+
+function copyReport() {
+navigator.clipboard.writeText(buildReportText()).then(() => {
+showToast("تم نسخ التقرير");
+});
+}
+
+function shareWhatsApp() {
+const url = "https://wa.me/?text=" + encodeURIComponent(buildReportText());
+window.open(url, "_blank");
+}
+
+function exportData() {
+const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "mirqat-al-dhikr-backup.json";
+a.click();
+showToast("تم تصدير النسخة الاحتياطية");
+}
+
+function importData(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = () => {
+try {
+const imported = JSON.parse(reader.result);
+if (Array.isArray(imported.students) && imported.students.length) {
+state = {
+selectedStudentId: imported.selectedStudentId || imported.students[0].id,
+students: imported.students,
+recitations: Array.isArray(imported.recitations) ? imported.recitations : []
+};
+saveState();
+showToast("تم استيراد البيانات بنجاح");
+} else {
+showToast("ملف غير صالح");
+}
+} catch (err) {
+showToast("تعذر قراءة الملف");
+}
+};
+reader.readAsText(file);
+event.target.value = "";
+}
+
+function toggleTheme() {
+document.body.classList.toggle("dark");
+}
+
+function renderAll() {
+const student = state.students.find(s => s.id === state.selectedStudentId) || state.students[0];
+state.selectedStudentId = student.id;
+
+document.getElementById("statStudents").textContent = state.students.length;
+document.getElementById("statRecitations").textContent = state.recitations.length;
+
+const masteredCount = state.recitations.filter(r => r.status === "أتقن").length;
+const pct = state.recitations.length ? Math.round((masteredCount / state.recitations.length) * 100) : 0;
+document.getElementById("statMastered").textContent = pct + "%";
+
+const scored = state.recitations.filter(r => r.score !== null);
+const avg = scored.length
+? (scored.reduce((acc, r) => acc + (r.score / r.maxScore) * 100, 0) / scored.length).toFixed(1) + "%"
+: "—";
+document.getElementById("statAvg").textContent = avg;
+
+const listEl = document.getElementById("studentList");
+listEl.innerHTML = "";
+state.students.forEach(st => {
+const count = getStudentRecitations(st.id).length;
+const div = document.createElement("div");
+div.className = "student-item" + (st.id === student.id ? " active" : "");
+div.onclick = () => selectStudent(st.id);
+div.innerHTML = &lt;div&gt; &lt;strong&gt;${st.name}</strong>
+<small>${count} تسميع&lt;/small&gt; &lt;/div&gt; &lt;button class="btn btn-danger" style="padding:4px 8px; font-size:0.78rem;" onclick="deleteStudent(event, '${st.id}')">حذف</button>
+`;
+listEl.appendChild(div);
+});
+
+document.getElementById("selectedStudentLabel").textContent = الطالب الحالي:${student.name}`;
+
+const tbody = document.getElementById("recitationsBody");
+const recs = getStudentRecitations(student.id);
+tbody.innerHTML = "";
+
+if (!recs.length) {
+tbody.innerHTML = <tr&gt;&lt;td colspan="7" style="text-align:center; color:var(--text-muted);"&gt;لا توجد تسميعات مسجلة لهذا الطالب بعد&lt;/td&gt;&lt;/tr>;
+return;
+}
+
+recs.forEach(r => {
+const badgeClass =
+r.status === "أتقن" ? "badge-ok" :
+r.status === "أنجز ويحتاج مراجعة" ? "badge-warn" : "badge-bad";
+const tr = document.createElement("tr");
+tr.innerHTML = &lt;td&gt;&lt;strong&gt;${r.surahName}</strong> <small>(${r.surahNum})&lt;/small&gt;&lt;/td&gt; &lt;td&gt;${r.fromAyah} - ${r.toAyah}&lt;/td&gt; &lt;td&gt;&lt;span class="badge ${badgeClass}">${r.status}&lt;/span&gt;&lt;/td&gt; &lt;td&gt;${r.score !== null ? ``${r.score} / latex
+{r.maxScore}` : "—"}&lt;/td&gt; &lt;td&gt;
+
+{r.notes || "—"}</td>
+<td>{r.id}')">حذف</button></td>
+`;
+tbody.appendChild(tr);
+});
+}
+
+populateSurahs();
+renderAll();
+</script>
+</body>
+</html>
