@@ -333,14 +333,26 @@
       border-radius: var(--radius);
       padding: 12px 16px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .wisdom-banner:hover {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(15, 76, 58, 0.12), rgba(184, 138, 46, 0.16));
+    }
+
+    .wisdom-banner:active {
+      transform: scale(0.992);
     }
 
     .wisdom-content {
       flex: 1;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
 
     .wisdom-tag {
@@ -354,6 +366,43 @@
       font-size: 0.91rem;
       font-weight: 600;
       color: var(--text-main);
+    }
+
+    .next-wisdom-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .next-wisdom-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Admin Private Daily Visitor Counter */
+    .admin-stats-box {
+      display: none;
+      background: #13221c;
+      color: #ecfdf5;
+      border: 1px solid var(--accent);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
     }
 
     /* Stats Grid */
@@ -642,7 +691,6 @@
   <header class="topbar">
     <button type="button" class="brand-btn" id="homeBrandBtn" title="العودة للصفحة الرئيسية">
       <span class="brand-icon" aria-hidden="true">
-        <!-- أيقونة مسجد بخلفية شفافة وبنفس نمط الأيقونات -->
         <svg class="ui-icon" style="width:24px;height:24px;" viewBox="0 0 24 24">
           <path d="M12 2c1.4 1.6 2.5 2.7 2.5 4.2a2.5 2.5 0 0 1-5 0C9.5 4.7 10.6 3.6 12 2Z" />
           <path d="M6 12a6 6 0 0 1 12 0v9H6v-9Z" />
@@ -769,16 +817,24 @@
       </div>
     </section>
 
-    <!-- شريط النصائح والأحاديث المتغيرة كل 30 ثانية -->
-    <section class="wisdom-banner" aria-live="polite">
-      <svg class="ui-icon" style="color:var(--accent);margin-top:3px;" viewBox="0 0 24 24">
+    <!-- شريط النصائح والأحاديث التفاعلي (يتغير كل 10 ثوانٍ أو بالضغط على الخانة/الزر) -->
+    <section class="wisdom-banner" id="wisdomBanner" aria-live="polite" title="اضغط على الشريط أو الزر لتغيير الحديث فوراً">
+      <svg class="ui-icon" style="color:var(--accent);margin-top:2px;" viewBox="0 0 24 24">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
       </svg>
       <div class="wisdom-content" id="wisdomContent">
         <div class="wisdom-tag" id="wisdomTag">حديث شريف</div>
         <div class="wisdom-text" id="wisdomText">قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».</div>
       </div>
+      <button type="button" class="next-wisdom-btn" id="nextWisdomBtn" aria-label="الحديث التالي">
+        التالي ↻
+      </button>
     </section>
+
+    <!-- عداد الزوار اليومي الخاص بك فقط (يظهر عند إضافة ?admin=1 في الرابط) -->
+    <div class="admin-stats-box" id="adminStatsBox">
+      📊 زوار اليوم (<span id="adminStatsDate"></span>): <span id="adminDailyVisitorsCount">جاري التحديث...</span>
+    </div>
 
     <!-- Optional Panel toggled from Drawer -->
     <section class="card" id="drawerInfoPanel" style="display:none;">
@@ -1047,6 +1103,7 @@
     let currentUser = null;
     let progressChartInstance = null;
     let wisdomIndex = 0;
+    let wisdomTimerId = null;
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
@@ -1056,21 +1113,81 @@
       showToast._timer = setTimeout(() => box.classList.remove('show'), 2700);
     }
 
-    // تحديث النصائح والأحاديث كل 30 ثانية
-    function startWisdomTicker() {
+    function renderWisdomItem(index) {
       const tagEl = document.getElementById('wisdomTag');
       const textEl = document.getElementById('wisdomText');
       const container = document.getElementById('wisdomContent');
+      const item = WISDOM_ITEMS[index];
+      if (!item || !tagEl || !textEl || !container) return;
 
-      setInterval(() => {
-        wisdomIndex = (wisdomIndex + 1) % WISDOM_ITEMS.length;
-        container.style.opacity = '0';
-        setTimeout(() => {
-          tagEl.textContent = WISDOM_ITEMS[wisdomIndex].tag;
-          textEl.textContent = WISDOM_ITEMS[wisdomIndex].text;
-          container.style.opacity = '1';
-        }, 280);
-      }, 30000);
+      container.style.opacity = '0';
+      setTimeout(() => {
+        tagEl.textContent = item.tag;
+        textEl.textContent = item.text;
+        container.style.opacity = '1';
+      }, 160);
+    }
+
+    function advanceWisdom() {
+      wisdomIndex = (wisdomIndex + 1) % WISDOM_ITEMS.length;
+      renderWisdomItem(wisdomIndex);
+    }
+
+    function resetWisdomInterval() {
+      if (wisdomTimerId) {
+        clearInterval(wisdomTimerId);
+      }
+      // التبديل التلقائي كل 10 ثوانٍ (10000 مللي ثانية)
+      wisdomTimerId = setInterval(advanceWisdom, 10000);
+    }
+
+    // تفعيل التغيير الفوري عند الضغط على الشريط أو الزر + مؤقت الـ 10 ثوانٍ
+    function initInteractiveWisdomBanner() {
+      const bannerEl = document.getElementById('wisdomBanner');
+      const nextBtn = document.getElementById('nextWisdomBtn');
+
+      const handleManualChange = (e) => {
+        if (e) e.stopPropagation();
+        advanceWisdom();
+        resetWisdomInterval();
+      };
+
+      if (bannerEl) {
+        bannerEl.addEventListener('click', handleManualChange);
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', handleManualChange);
+      }
+
+      resetWisdomInterval();
+    }
+
+    // عداد الزوار اليومي الخاص بك فقط (يظهر عند فتح الرابط مع ?admin=1)
+    async function initPrivateDailyVisitorCounter() {
+      const todayIso = new Date().toISOString().split('T')[0]; // مثال: 2026-12-08
+      const namespace = 'mirqat-aldhikr-suttuk';
+      const key = `daily-visits-${todayIso}`;
+      const isAdminView = new URLSearchParams(window.location.search).get('admin') === '1';
+
+      const box = document.getElementById('adminStatsBox');
+      const dateEl = document.getElementById('adminStatsDate');
+      const countEl = document.getElementById('adminDailyVisitorsCount');
+
+      if (!isAdminView || !box) return;
+
+      box.style.display = 'block';
+      if (dateEl) dateEl.textContent = todayIso;
+
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`);
+        const data = await res.json();
+        if (countEl) {
+          countEl.textContent = typeof data.count === 'number' ? data.count : '—';
+        }
+      } catch (err) {
+        console.error('تعذر قراءة عداد الزوار:', err);
+        if (countEl) countEl.textContent = 'غير متاح حالياً';
+      }
     }
 
     // حفظ وتحميل البيانات (سحابي عند الدخول بجوجل، ومحلي للضيف)
@@ -1101,7 +1218,6 @@
           state.students = Array.isArray(data.students) ? data.students : [];
           state.selectedStudentId = data.selectedStudentId || (state.students[0]?.id ?? null);
         } else {
-          // إذا كان حساب جديد، نرفع له أي بيانات محلية إن وجدت
           loadLocalState();
           await saveCloudState(uid);
         }
@@ -1251,7 +1367,6 @@
         return;
       }
 
-      // إذا اختار سورة ثانية مختلفة عن الأولى، تنقفل خانتا الآيات
       if (toSurah && toSurah !== fromSurah) {
         fromAyahInput.disabled = true;
         toAyahInput.disabled = true;
@@ -1741,7 +1856,8 @@
     updateAuthUI();
     applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     renderAll();
-    startWisdomTicker();
+    initInteractiveWisdomBanner();
+    initPrivateDailyVisitorCounter();
   </script>
 </body>
 </html>
