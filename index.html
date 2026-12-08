@@ -116,11 +116,11 @@
       font-family: inherit;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 13px;
       cursor: pointer;
       text-align: right;
       padding: 4px 6px;
-      border-radius: 10px;
+      border-radius: 12px;
       transition: background 0.2s ease;
     }
 
@@ -129,25 +129,32 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: transparent;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .mosque-icon {
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.15rem;
+      font-size: 1.24rem;
       font-weight: 800;
       line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
-      opacity: 0.9;
+      font-size: 0.76rem;
+      opacity: 0.92;
     }
 
     .top-actions {
@@ -687,12 +694,17 @@
   <header class="topbar">
     <button type="button" class="brand-btn" id="homeBrandBtn" title="العودة للصفحة الرئيسية">
       <span class="brand-icon" aria-hidden="true">
-        <svg class="ui-icon" style="width:24px;height:24px;" viewBox="0 0 24 24">
-          <path d="M12 2c1.4 1.6 2.5 2.7 2.5 4.2a2.5 2.5 0 0 1-5 0C9.5 4.7 10.6 3.6 12 2Z" />
-          <path d="M6 12a6 6 0 0 1 12 0v9H6v-9Z" />
-          <path d="M10 21v-4.5a2 2 0 0 1 4 0V21" />
-          <path d="M3 8v13M21 8v13" />
-          <path d="M2 8h2M20 8h2" />
+        <svg class="mosque-icon" viewBox="0 0 64 64" fill="none">
+          <path d="M12 10 L14 24 L10 24 Z" fill="#f3c669"/>
+          <rect x="10.5" y="24" width="3" height="26" fill="#fff"/>
+          <path d="M52 10 L54 24 L50 24 Z" fill="#f3c669"/>
+          <rect x="50.5" y="24" width="3" height="26" fill="#fff"/>
+          <path d="M22 25 C22 15, 32 10, 32 7 C32 10, 42 15, 42 25 Z" fill="#f3c669"/>
+          <rect x="16" y="25" width="32" height="25" rx="2" fill="#fff" fill-opacity="0.95"/>
+          <path d="M27 50 L27 38 A5 5 0 0 1 37 38 L37 50 Z" fill="#0f4c3a"/>
+          <circle cx="21" cy="33" r="2.2" fill="#b88a2e"/>
+          <circle cx="43" cy="33" r="2.2" fill="#b88a2e"/>
+          <rect x="7" y="50" width="50" height="4" rx="2" fill="#f3c669"/>
         </svg>
       </span>
       <div>
@@ -721,9 +733,9 @@
     <div class="drawer-header">
       <span class="drawer-title">
         <svg class="ui-icon" viewBox="0 0 24 24">
-          <path d="M12 2c1.4 1.6 2.5 2.7 2.5 4.2a2.5 2.5 0 0 1-5 0C9.5 4.7 10.6 3.6 12 2Z" />
-          <path d="M6 12a6 6 0 0 1 12 0v9H6v-9Z" />
-          <path d="M10 21v-4.5a2 2 0 0 1 4 0V21" />
+          <path d="M12 3 C12 6, 7 8, 7 12 L17 12 C17 8, 12 6, 12 3 Z" />
+          <path d="M5 12h14v9H5z" />
+          <path d="M10 21v-5a2 2 0 0 1 4 0v5" />
         </svg>
         قائمة عليين
       </span>
@@ -1021,10 +1033,14 @@
       const iconSvg = encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
           <rect width="512" height="512" rx="112" fill="#0f4c3a"/>
-          <circle cx="256" cy="256" r="168" fill="none" stroke="#b88a2e" stroke-width="10" stroke-dasharray="18 14"/>
-          <path d="M256 92c28 32 50 54 50 84a50 50 0 0 1-100 0c0-30 22-52 50-84Z" fill="#fff"/>
-          <path d="M148 256a108 108 0 0 1 216 0v148H148V256Z" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>
-          <path d="M220 404v-84a36 36 0 0 1 72 0v84" fill="none" stroke="#b88a2e" stroke-width="22"/>
+          <path d="M96 86 L112 204 L80 204 Z" fill="#f3c669"/>
+          <rect x="84" y="204" width="24" height="204" fill="#fff"/>
+          <path d="M416 86 L432 204 L400 204 Z" fill="#f3c669"/>
+          <rect x="404" y="204" width="24" height="204" fill="#fff"/>
+          <path d="M176 208 C176 128, 256 88, 256 58 C256 88, 336 128, 336 208 Z" fill="#f3c669"/>
+          <rect x="128" y="208" width="256" height="200" rx="16" fill="#fff"/>
+          <path d="M216 408 L216 304 A40 40 0 0 1 296 304 L296 408 Z" fill="#0f4c3a"/>
+          <rect x="56" y="408" width="400" height="32" rx="14" fill="#f3c669"/>
         </svg>`
       );
       const iconUrl = `data:image/svg+xml,${iconSvg}`;
@@ -1055,7 +1071,7 @@
 
       if ('serviceWorker' in navigator) {
         const swCode = `
-          const CACHE_NAME = 'illiyyin-pwa-v1';
+          const CACHE_NAME = 'illiyyin-pwa-v2';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
             event.waitUntil(
@@ -1113,6 +1129,9 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
+    // =========================================================================
+    // إعدادات Firebase الجاهزة — ضع بيانات مشروعك من Firebase Console هنا
+    // =========================================================================
     const firebaseConfig = {
       apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -1124,7 +1143,13 @@
 
     const GOOGLE_FORM_URL = "https://docs.google.com/forms";
 
-    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.startsWith("YOUR_")
+    );
+
     let auth = null;
     let db = null;
     let googleProvider = null;
@@ -1135,6 +1160,7 @@
         auth = getAuth(fbApp);
         db = getFirestore(fbApp);
         googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
       } catch (e) {
         console.error("خطأ في تهيئة Firebase:", e);
       }
@@ -1143,7 +1169,6 @@
     const STORAGE_KEY = 'illiyyin_v3_data';
     const THEME_KEY = 'illiyyin_theme';
 
-    // قائمة سور القرآن الكريم (114 سورة) مع العدد الدقيق لآيات كل سورة (رواية حفص عن عاصم)
     const SURAHS_DATA = [
       { name: "الفاتحة", ayahs: 7 }, { name: "البقرة", ayahs: 286 }, { name: "آل عمران", ayahs: 200 },
       { name: "النساء", ayahs: 176 }, { name: "المائدة", ayahs: 120 }, { name: "الأنعام", ayahs: 165 },
@@ -1364,7 +1389,9 @@
         logoutBtn.style.display = 'inline-flex';
       } else {
         dot.classList.remove('cloud');
-        text.textContent = 'الوضع الحالي: ضيف (الحفظ محلياً في المتصفح)';
+        text.textContent = isFirebaseConfigured
+          ? 'الوضع الحالي: ضيف (الحفظ محلياً في المتصفح)'
+          : 'الوضع الحالي: ضيف (أضف بيانات Firebase في الكود لتفعيل Google)';
         googleBtn.style.display = 'inline-flex';
         guestBtn.style.display = 'inline-flex';
         logoutBtn.style.display = 'none';
@@ -1373,7 +1400,7 @@
 
     document.getElementById('googleLoginBtn').addEventListener('click', async () => {
       if (!isFirebaseConfigured || !auth) {
-        showToast('أضف إعدادات Firebase في الكود لتفعيل الدخول بحساب Google');
+        showToast('أضف بيانات مشروع Firebase في firebaseConfig داخل الكود لتفعيل الدخول بجوجل');
         return;
       }
       try {
@@ -1434,7 +1461,6 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     }
 
-    // استخراج بيانات السورة وعدد آياتها
     function getSurahInfoByValue(val) {
       if (!val) return null;
       const num = parseInt(val.split(' - ')[0], 10);
@@ -1498,7 +1524,6 @@
       toAyahInput.max = String(maxAyahs);
       toAyahInput.placeholder = String(maxAyahs);
 
-      // تصحيح القيمة تلقائياً إذا كانت أكبر من عدد آيات السورة المختارة
       if (fromAyahInput.value && parseInt(fromAyahInput.value, 10) > maxAyahs) {
         fromAyahInput.value = String(maxAyahs);
       }
