@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c3a" />
-  <title>مِرقاة الذكر — متابعة تسميع القرآن الكريم</title>
+  <meta name="description" content="عليين — متابعة تسميع القرآن الكريم ورصد الإتقان والدرجات (114 سورة)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="عليين" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <title>عليين — متابعة تسميع القرآن الكريم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -63,7 +68,6 @@
       overflow-x: hidden;
     }
 
-    /* خلفية الكعبة المشرفة وحلقات الطواف الشفافة */
     .kaaba-bg-layer {
       position: fixed;
       inset: 0;
@@ -80,7 +84,6 @@
       background-size: min(88vw, 640px);
     }
 
-    /* Unified Icon Sizing */
     .ui-icon {
       width: 20px;
       height: 20px;
@@ -92,7 +95,6 @@
       flex-shrink: 0;
     }
 
-    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -171,7 +173,6 @@
       background: rgba(255, 255, 255, 0.2);
     }
 
-    /* Drawer Menu on Right */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -282,7 +283,6 @@
       gap: 10px;
     }
 
-    /* Main Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -292,7 +292,6 @@
       gap: 16px;
     }
 
-    /* Auth & Wisdom Bars */
     .auth-bar {
       background: var(--bg-card);
       backdrop-filter: blur(8px);
@@ -391,7 +390,6 @@
       border-color: var(--primary);
     }
 
-    /* Admin Private Daily Visitor Counter */
     .admin-stats-box {
       display: none;
       background: #13221c;
@@ -405,7 +403,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Stats Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -434,7 +431,6 @@
       margin-top: 3px;
     }
 
-    /* Cards & Layout */
     .card {
       background: var(--bg-card);
       backdrop-filter: blur(8px);
@@ -496,6 +492,11 @@
       font-size: 0.74rem;
       color: var(--warning);
       min-height: 16px;
+    }
+
+    .field-hint.ok {
+      color: var(--primary);
+      font-weight: 600;
     }
 
     input, select, textarea {
@@ -581,14 +582,12 @@
       border-radius: 8px;
     }
 
-    /* Chart Box */
     .chart-container {
       position: relative;
       height: 250px;
       width: 100%;
     }
 
-    /* Table */
     .table-wrap {
       overflow-x: auto;
       border-radius: 10px;
@@ -641,7 +640,6 @@
       color: var(--warning);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -684,10 +682,8 @@
 </head>
 <body>
 
-  <!-- خلفية الكعبة المشرفة وحلقات الطواف -->
   <div class="kaaba-bg-layer" aria-hidden="true"></div>
 
-  <!-- Header -->
   <header class="topbar">
     <button type="button" class="brand-btn" id="homeBrandBtn" title="العودة للصفحة الرئيسية">
       <span class="brand-icon" aria-hidden="true">
@@ -700,12 +696,15 @@
         </svg>
       </span>
       <div>
-        <div class="brand-title">مِرقاة الذكر</div>
+        <div class="brand-title">عليين</div>
         <div class="brand-sub">متابعة تسميع القرآن الكريم ورصد الإتقان والدرجات (114 سورة)</div>
       </div>
     </button>
 
     <div class="top-actions">
+      <button type="button" class="btn btn-soft" id="installAppBtn" style="display:none;padding:7px 12px;font-size:0.8rem;">
+        تثبيت التطبيق
+      </button>
       <button type="button" class="icon-btn" id="themeToggleTopBtn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري"></button>
       <button type="button" class="icon-btn" id="openDrawerBtn" title="القائمة والخيارات" aria-label="فتح القائمة الجانبية">
         <svg class="ui-icon" viewBox="0 0 24 24">
@@ -717,7 +716,6 @@
     </div>
   </header>
 
-  <!-- Right Side Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية">
     <div class="drawer-header">
@@ -727,7 +725,7 @@
           <path d="M6 12a6 6 0 0 1 12 0v9H6v-9Z" />
           <path d="M10 21v-4.5a2 2 0 0 1 4 0V21" />
         </svg>
-        قائمة مِرقاة الذكر
+        قائمة عليين
       </span>
       <button type="button" class="close-drawer" id="closeDrawerBtn" aria-label="إغلاق القائمة">
         <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -795,10 +793,8 @@
     </button>
   </aside>
 
-  <!-- Main Content -->
   <main class="container" id="mainContainer">
 
-    <!-- شريط الحساب (تسجيل الدخول بجوجل أو كضيف) -->
     <section class="auth-bar">
       <div class="auth-status">
         <span class="status-dot" id="authStatusDot"></span>
@@ -817,7 +813,6 @@
       </div>
     </section>
 
-    <!-- شريط النصائح والأحاديث التفاعلي (يتغير كل 10 ثوانٍ أو بالضغط على الخانة/الزر) -->
     <section class="wisdom-banner" id="wisdomBanner" aria-live="polite" title="اضغط على الشريط أو الزر لتغيير الحديث فوراً">
       <svg class="ui-icon" style="color:var(--accent);margin-top:2px;" viewBox="0 0 24 24">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
@@ -831,12 +826,10 @@
       </button>
     </section>
 
-    <!-- عداد الزوار اليومي الخاص بك فقط (يظهر عند إضافة ?admin=1 في الرابط) -->
     <div class="admin-stats-box" id="adminStatsBox">
       📊 زوار اليوم (<span id="adminStatsDate"></span>): <span id="adminDailyVisitorsCount">جاري التحديث...</span>
     </div>
 
-    <!-- Optional Panel toggled from Drawer -->
     <section class="card" id="drawerInfoPanel" style="display:none;">
       <div class="card-title">
         <span id="drawerInfoTitle">تفاصيل</span>
@@ -845,7 +838,6 @@
       <div id="drawerInfoBody" class="info-box"></div>
     </section>
 
-    <!-- Statistics -->
     <section class="stats-grid" id="statsSection">
       <div class="stat-card">
         <div class="stat-label">عدد الطلاب المسجلين</div>
@@ -865,7 +857,6 @@
       </div>
     </section>
 
-    <!-- Students & Report -->
     <section class="grid-2">
       <div class="card">
         <div class="card-title">
@@ -911,7 +902,6 @@
       </div>
     </section>
 
-    <!-- Add Recitation Form -->
     <section class="card">
       <div class="card-title">
         <span class="card-title-left">
@@ -939,7 +929,7 @@
 
           <div class="field">
             <label for="toAyah">إلى آية</label>
-            <input type="number" id="toAyah" min="1" placeholder="10" disabled />
+            <input type="number" id="toAyah" min="1" placeholder="—" disabled />
           </div>
 
           <div class="field">
@@ -981,7 +971,6 @@
       </form>
     </section>
 
-    <!-- Student Progress Chart -->
     <section class="card">
       <div class="card-title">
         <span class="card-title-left">
@@ -997,7 +986,6 @@
       </div>
     </section>
 
-    <!-- Student Recitations Table -->
     <section class="card">
       <div class="card-title">
         <span class="card-title-left">
@@ -1028,14 +1016,103 @@
 
   <div class="toast" id="toastBox"></div>
 
+  <script>
+    (function setupPWA() {
+      const iconSvg = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <rect width="512" height="512" rx="112" fill="#0f4c3a"/>
+          <circle cx="256" cy="256" r="168" fill="none" stroke="#b88a2e" stroke-width="10" stroke-dasharray="18 14"/>
+          <path d="M256 92c28 32 50 54 50 84a50 50 0 0 1-100 0c0-30 22-52 50-84Z" fill="#fff"/>
+          <path d="M148 256a108 108 0 0 1 216 0v148H148V256Z" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>
+          <path d="M220 404v-84a36 36 0 0 1 72 0v84" fill="none" stroke="#b88a2e" stroke-width="22"/>
+        </svg>`
+      );
+      const iconUrl = `data:image/svg+xml,${iconSvg}`;
+
+      const manifestObj = {
+        name: "عليين — متابعة تسميع القرآن الكريم",
+        short_name: "عليين",
+        description: "متابعة تسميع القرآن الكريم ورصد الإتقان والدرجات (114 سورة)",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#f3f7f4",
+        theme_color: "#0f4c3a",
+        lang: "ar",
+        dir: "rtl",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestLink = document.getElementById('pwa-manifest-link');
+      if (manifestLink) {
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        manifestLink.href = URL.createObjectURL(blob);
+      }
+
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          const CACHE_NAME = 'illiyyin-pwa-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+            );
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+              )
+            );
+            self.clients.claim();
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request)
+                .then((response) => {
+                  const copy = response.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy).catch(() => {}));
+                  return response;
+                })
+                .catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch((err) => console.warn('SW:', err));
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-flex';
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-    // =========================================================================
-    // 1) إعدادات Firebase (ضع بيانات مشروعك من Firebase Console هنا ليشتغل الحفظ السحابي)
-    // =========================================================================
     const firebaseConfig = {
       apiKey: "YOUR_FIREBASE_API_KEY",
       authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -1045,7 +1122,6 @@
       appId: "YOUR_APP_ID"
     };
 
-    // 2) رابط نموذج Google Forms للدعم الفني وآراء المستخدمين (استبدله برابط نموذجك)
     const GOOGLE_FORM_URL = "https://docs.google.com/forms";
 
     const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
@@ -1064,22 +1140,49 @@
       }
     }
 
-    const STORAGE_KEY = 'mirqat_aldhikr_v3_data';
-    const THEME_KEY = 'mirqat_aldhikr_theme';
+    const STORAGE_KEY = 'illiyyin_v3_data';
+    const THEME_KEY = 'illiyyin_theme';
 
-    const SURAHS = [
-      "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
-      "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
-      "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
-      "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
-      "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
-      "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
-      "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
-      "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
-      "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
-      "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
-      "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
-      "المسد", "الإخلاص", "الفلق", "الناس"
+    // قائمة سور القرآن الكريم (114 سورة) مع العدد الدقيق لآيات كل سورة (رواية حفص عن عاصم)
+    const SURAHS_DATA = [
+      { name: "الفاتحة", ayahs: 7 }, { name: "البقرة", ayahs: 286 }, { name: "آل عمران", ayahs: 200 },
+      { name: "النساء", ayahs: 176 }, { name: "المائدة", ayahs: 120 }, { name: "الأنعام", ayahs: 165 },
+      { name: "الأعراف", ayahs: 206 }, { name: "الأنفال", ayahs: 75 }, { name: "التوبة", ayahs: 129 },
+      { name: "يونس", ayahs: 109 }, { name: "هود", ayahs: 123 }, { name: "يوسف", ayahs: 111 },
+      { name: "الرعد", ayahs: 43 }, { name: "إبراهيم", ayahs: 52 }, { name: "الحجر", ayahs: 99 },
+      { name: "النحل", ayahs: 128 }, { name: "الإسراء", ayahs: 111 }, { name: "الكهف", ayahs: 110 },
+      { name: "مريم", ayahs: 98 }, { name: "طه", ayahs: 135 }, { name: "الأنبياء", ayahs: 112 },
+      { name: "الحج", ayahs: 78 }, { name: "المؤمنون", ayahs: 118 }, { name: "النور", ayahs: 64 },
+      { name: "الفرقان", ayahs: 77 }, { name: "الشعراء", ayahs: 227 }, { name: "النمل", ayahs: 93 },
+      { name: "القصص", ayahs: 88 }, { name: "العنكبوت", ayahs: 69 }, { name: "الروم", ayahs: 60 },
+      { name: "لقمان", ayahs: 34 }, { name: "السجدة", ayahs: 30 }, { name: "الأحزاب", ayahs: 73 },
+      { name: "سبأ", ayahs: 54 }, { name: "فاطر", ayahs: 45 }, { name: "يس", ayahs: 83 },
+      { name: "الصافات", ayahs: 182 }, { name: "ص", ayahs: 88 }, { name: "الزمر", ayahs: 75 },
+      { name: "غافر", ayahs: 85 }, { name: "فصلت", ayahs: 54 }, { name: "الشورى", ayahs: 53 },
+      { name: "الزخرف", ayahs: 89 }, { name: "الدخان", ayahs: 59 }, { name: "الجاثية", ayahs: 37 },
+      { name: "الأحقاف", ayahs: 35 }, { name: "محمد", ayahs: 38 }, { name: "الفتح", ayahs: 29 },
+      { name: "الحجرات", ayahs: 18 }, { name: "ق", ayahs: 45 }, { name: "الذاريات", ayahs: 60 },
+      { name: "الطور", ayahs: 49 }, { name: "النجم", ayahs: 62 }, { name: "القمر", ayahs: 55 },
+      { name: "الرحمن", ayahs: 78 }, { name: "الواقعة", ayahs: 96 }, { name: "الحديد", ayahs: 29 },
+      { name: "المجادلة", ayahs: 22 }, { name: "الحشر", ayahs: 24 }, { name: "الممتحنة", ayahs: 13 },
+      { name: "الصف", ayahs: 14 }, { name: "الجمعة", ayahs: 11 }, { name: "المنافقون", ayahs: 11 },
+      { name: "التغابن", ayahs: 18 }, { name: "الطلاق", ayahs: 12 }, { name: "التحريم", ayahs: 12 },
+      { name: "الملك", ayahs: 30 }, { name: "القلم", ayahs: 52 }, { name: "الحاقة", ayahs: 52 },
+      { name: "المعارج", ayahs: 44 }, { name: "نوح", ayahs: 28 }, { name: "الجن", ayahs: 28 },
+      { name: "المزمل", ayahs: 20 }, { name: "المدثر", ayahs: 56 }, { name: "القيامة", ayahs: 40 },
+      { name: "الإنسان", ayahs: 31 }, { name: "المرسلات", ayahs: 50 }, { name: "النبأ", ayahs: 40 },
+      { name: "النازعات", ayahs: 46 }, { name: "عبس", ayahs: 42 }, { name: "التكوير", ayahs: 29 },
+      { name: "الانفطار", ayahs: 19 }, { name: "المطففين", ayahs: 36 }, { name: "الانشقاق", ayahs: 25 },
+      { name: "البروج", ayahs: 22 }, { name: "الطارق", ayahs: 17 }, { name: "الأعلى", ayahs: 19 },
+      { name: "الغاشية", ayahs: 26 }, { name: "الفجر", ayahs: 30 }, { name: "البلد", ayahs: 20 },
+      { name: "الشمس", ayahs: 15 }, { name: "الليل", ayahs: 21 }, { name: "الضحى", ayahs: 11 },
+      { name: "الشرح", ayahs: 8 }, { name: "التين", ayahs: 8 }, { name: "العلق", ayahs: 19 },
+      { name: "القدر", ayahs: 5 }, { name: "البينة", ayahs: 8 }, { name: "الزلزلة", ayahs: 8 },
+      { name: "العاديات", ayahs: 11 }, { name: "القارعة", ayahs: 11 }, { name: "التكاثر", ayahs: 8 },
+      { name: "العصر", ayahs: 3 }, { name: "الهمزة", ayahs: 9 }, { name: "الفيل", ayahs: 5 },
+      { name: "قريش", ayahs: 4 }, { name: "الماعون", ayahs: 7 }, { name: "الكوثر", ayahs: 3 },
+      { name: "الكافرون", ayahs: 6 }, { name: "النصر", ayahs: 3 }, { name: "المسد", ayahs: 5 },
+      { name: "الإخلاص", ayahs: 4 }, { name: "الفلق", ayahs: 5 }, { name: "الناس", ayahs: 6 }
     ];
 
     const WISDOM_ITEMS = [
@@ -1137,11 +1240,9 @@
       if (wisdomTimerId) {
         clearInterval(wisdomTimerId);
       }
-      // التبديل التلقائي كل 10 ثوانٍ (10000 مللي ثانية)
       wisdomTimerId = setInterval(advanceWisdom, 10000);
     }
 
-    // تفعيل التغيير الفوري عند الضغط على الشريط أو الزر + مؤقت الـ 10 ثوانٍ
     function initInteractiveWisdomBanner() {
       const bannerEl = document.getElementById('wisdomBanner');
       const nextBtn = document.getElementById('nextWisdomBtn');
@@ -1152,20 +1253,15 @@
         resetWisdomInterval();
       };
 
-      if (bannerEl) {
-        bannerEl.addEventListener('click', handleManualChange);
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', handleManualChange);
-      }
+      if (bannerEl) bannerEl.addEventListener('click', handleManualChange);
+      if (nextBtn) nextBtn.addEventListener('click', handleManualChange);
 
       resetWisdomInterval();
     }
 
-    // عداد الزوار اليومي الخاص بك فقط (يظهر عند فتح الرابط مع ?admin=1)
     async function initPrivateDailyVisitorCounter() {
-      const todayIso = new Date().toISOString().split('T')[0]; // مثال: 2026-12-08
-      const namespace = 'mirqat-aldhikr-suttuk';
+      const todayIso = new Date().toISOString().split('T')[0];
+      const namespace = 'illiyyin-suttuk';
       const key = `daily-visits-${todayIso}`;
       const isAdminView = new URLSearchParams(window.location.search).get('admin') === '1';
 
@@ -1190,7 +1286,6 @@
       }
     }
 
-    // حفظ وتحميل البيانات (سحابي عند الدخول بجوجل، ومحلي للضيف)
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1322,7 +1417,6 @@
       });
     }
 
-    // الوضع الليلي والنهاري
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.body.classList.toggle('dark', isDark);
@@ -1340,13 +1434,20 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     }
 
-    // تعبئة السور ومنطق قفل/فتح الآيات
+    // استخراج بيانات السورة وعدد آياتها
+    function getSurahInfoByValue(val) {
+      if (!val) return null;
+      const num = parseInt(val.split(' - ')[0], 10);
+      if (Number.isNaN(num) || num < 1 || num > SURAHS_DATA.length) return null;
+      return SURAHS_DATA[num - 1];
+    }
+
     function populateSurahs() {
       const fromSelect = document.getElementById('fromSurahSelect');
       const toSelect = document.getElementById('toSurahSelect');
 
-      const optionsHtml = SURAHS.map((name, idx) =>
-        `<option value="${idx + 1} - ${name}">${idx + 1}. ${name}</option>`
+      const optionsHtml = SURAHS_DATA.map((s, idx) =>
+        `<option value="${idx + 1} - ${s.name}">${idx + 1}. ${s.name} (${s.ayahs} آية)</option>`
       ).join('');
 
       fromSelect.innerHTML = `<option value="">-- اختر السورة --</option>` + optionsHtml;
@@ -1360,9 +1461,16 @@
       const toAyahInput = document.getElementById('toAyah');
       const hint = document.getElementById('ayahLockHint');
 
+      hint.classList.remove('ok');
+
       if (!fromSurah) {
         fromAyahInput.disabled = true;
         toAyahInput.disabled = true;
+        fromAyahInput.value = '';
+        toAyahInput.value = '';
+        fromAyahInput.removeAttribute('max');
+        toAyahInput.removeAttribute('max');
+        toAyahInput.placeholder = '—';
         hint.textContent = 'اختر «من سورة» أولاً';
         return;
       }
@@ -1372,16 +1480,56 @@
         toAyahInput.disabled = true;
         fromAyahInput.value = '';
         toAyahInput.value = '';
+        fromAyahInput.removeAttribute('max');
+        toAyahInput.removeAttribute('max');
+        toAyahInput.placeholder = '—';
         hint.textContent = 'مقفلة لتعدد السور (أعدها لنفس السورة لفتح الآيات)';
-      } else {
-        fromAyahInput.disabled = false;
-        toAyahInput.disabled = false;
-        hint.textContent = '';
+        return;
+      }
+
+      const surahInfo = getSurahInfoByValue(fromSurah);
+      const maxAyahs = surahInfo ? surahInfo.ayahs : 286;
+
+      fromAyahInput.disabled = false;
+      toAyahInput.disabled = false;
+      fromAyahInput.min = '1';
+      fromAyahInput.max = String(maxAyahs);
+      toAyahInput.min = '1';
+      toAyahInput.max = String(maxAyahs);
+      toAyahInput.placeholder = String(maxAyahs);
+
+      // تصحيح القيمة تلقائياً إذا كانت أكبر من عدد آيات السورة المختارة
+      if (fromAyahInput.value && parseInt(fromAyahInput.value, 10) > maxAyahs) {
+        fromAyahInput.value = String(maxAyahs);
+      }
+      if (toAyahInput.value && parseInt(toAyahInput.value, 10) > maxAyahs) {
+        toAyahInput.value = String(maxAyahs);
+      }
+
+      hint.classList.add('ok');
+      hint.textContent = `عدد آيات سورة ${surahInfo.name}: من 1 إلى ${maxAyahs}`;
+    }
+
+    function clampAyahInput(inputEl) {
+      const fromSurah = document.getElementById('fromSurahSelect').value;
+      const surahInfo = getSurahInfoByValue(fromSurah);
+      if (!surahInfo || inputEl.value === '') return;
+
+      let val = parseInt(inputEl.value, 10);
+      if (Number.isNaN(val)) return;
+
+      if (val < 1) {
+        inputEl.value = '1';
+      } else if (val > surahInfo.ayahs) {
+        inputEl.value = String(surahInfo.ayahs);
+        showToast(`سورة ${surahInfo.name} عدد آياتها ${surahInfo.ayahs} آية فقط`);
       }
     }
 
     document.getElementById('fromSurahSelect').addEventListener('change', updateAyahFieldsState);
     document.getElementById('toSurahSelect').addEventListener('change', updateAyahFieldsState);
+    document.getElementById('fromAyah').addEventListener('input', (e) => clampAyahInput(e.target));
+    document.getElementById('toAyah').addEventListener('input', (e) => clampAyahInput(e.target));
 
     function getSelectedStudent() {
       return state.students.find(s => s.id === state.selectedStudentId) || null;
@@ -1507,7 +1655,6 @@
       });
     }
 
-    // الرسم البياني لتقدم الطالب مع الوقت
     function renderProgressChart() {
       const student = getSelectedStudent();
       const heading = document.getElementById('chartStudentHeading');
@@ -1602,7 +1749,6 @@
       return div.innerHTML;
     }
 
-    // Forms & Actions
     document.getElementById('addStudentForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('newStudentName');
@@ -1644,9 +1790,34 @@
         return;
       }
 
+      const surahInfo = getSurahInfoByValue(fromSurah);
+      const maxAyahs = surahInfo ? surahInfo.ayahs : 286;
       const isMultiSurah = Boolean(toSurah && toSurah !== fromSurah);
-      const fromAyah = isMultiSurah ? '' : (parseInt(document.getElementById('fromAyah').value, 10) || 1);
-      const toAyah = isMultiSurah ? '' : (parseInt(document.getElementById('toAyah').value, 10) || fromAyah);
+
+      let fromAyah = '';
+      let toAyah = '';
+
+      if (!isMultiSurah) {
+        const rawFrom = document.getElementById('fromAyah').value.trim();
+        const rawTo = document.getElementById('toAyah').value.trim();
+
+        fromAyah = rawFrom === '' ? 1 : parseInt(rawFrom, 10);
+        toAyah = rawTo === '' ? maxAyahs : parseInt(rawTo, 10);
+
+        if (Number.isNaN(fromAyah) || fromAyah < 1 || fromAyah > maxAyahs) {
+          showToast(`رقم آية البداية يجب أن يكون بين 1 و ${maxAyahs} لسورة ${surahInfo.name}`);
+          return;
+        }
+        if (Number.isNaN(toAyah) || toAyah < 1 || toAyah > maxAyahs) {
+          showToast(`رقم آية النهاية يجب أن يكون بين 1 و ${maxAyahs} لسورة ${surahInfo.name}`);
+          return;
+        }
+        if (fromAyah > toAyah) {
+          showToast('آية البداية لا يمكن أن تكون أكبر من آية النهاية');
+          return;
+        }
+      }
+
       const status = document.getElementById('statusSelect').value;
       const maxScore = parseFloat(document.getElementById('maxScoreInput').value) || 100;
       const score = parseFloat(document.getElementById('scoreInput').value);
@@ -1679,6 +1850,8 @@
       };
 
       student.recitations.unshift(record);
+      document.getElementById('fromAyah').value = '';
+      document.getElementById('toAyah').value = '';
       document.getElementById('scoreInput').value = '';
       document.getElementById('tajweedInput').value = '';
       document.getElementById('notesInput').value = '';
@@ -1693,7 +1866,7 @@
 
       const list = student.recitations || [];
       let lines = [
-        `🕌 *تقرير مِرقاة الذكر*`,
+        `🕌 *تقرير عليين*`,
         `👤 الطالب: *${student.name}*`,
         `📌 عدد التسميعات: ${list.length}`,
         `──────────────`
@@ -1729,7 +1902,6 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
-    // Drawer Controls
     const drawer = document.getElementById('sideDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
 
@@ -1790,7 +1962,7 @@
     document.getElementById('drawerGuideBtn').addEventListener('click', () => {
       openInfoPanel('إرشادات الاستخدام', `
         <p>1. اختر <strong>تسجيل الدخول بحساب Google</strong> لحفظ بياناتك في السحابة، أو أكمل <strong>كضيف</strong>.</p>
-        <p>2. أضف الطالب ثم اختر السورة في خانة <strong>من سورة</strong> لتُفتح خانتا الآيات تلقائياً.</p>
+        <p>2. أضف الطالب ثم اختر السورة في خانة <strong>من سورة</strong> لتُفتح خانتا الآيات تلقائياً بحسب عدد آيات السورة.</p>
         <p>3. إذا كان التسميع يمتد لعدة سور، اختر السورة النهائية في <strong>إلى سورة</strong> وستُغلق خانتا الآيات تلقائياً.</p>
         <p>4. تابع تطور مستوى الطالب عبر <strong>الرسم البياني</strong> وسجل التسميعات أسفل الصفحة.</p>
       `);
@@ -1802,7 +1974,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `mirqat-aldhikr-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `illiyyin-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('تم تصدير النسخة الاحتياطية');
@@ -1849,7 +2021,6 @@
       showToast('تم مسح جميع البيانات');
     });
 
-    // Init
     populateSurahs();
     updateAyahFieldsState();
     loadLocalState();
