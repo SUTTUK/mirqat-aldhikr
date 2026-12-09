@@ -17,7 +17,7 @@
   <style>
     :root {
       --bg-main: #f3f7f4;
-      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.92);
       --bg-soft: rgba(238, 243, 240, 0.9);
       --bg-input: #f8faf9;
       --text-main: #13221c;
@@ -32,12 +32,13 @@
       --danger: #b91c1c;
       --shadow: 0 6px 22px rgba(15, 76, 58, 0.07);
       --radius: 15px;
-      --kaaba-opacity: 0.11;
+      --haramain-opacity: 0.24;
+      --haramain-overlay: radial-gradient(circle at center, rgba(243, 247, 244, 0.35) 0%, rgba(243, 247, 244, 0.78) 100%);
     }
 
     body.dark {
       --bg-main: #0b1310;
-      --bg-card: rgba(20, 32, 27, 0.94);
+      --bg-card: rgba(20, 32, 27, 0.92);
       --bg-soft: rgba(27, 42, 36, 0.92);
       --bg-input: #101a16;
       --text-main: #edf4f0;
@@ -48,7 +49,8 @@
       --accent: #d4a343;
       --border: #263830;
       --shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
-      --kaaba-opacity: 0.09;
+      --haramain-opacity: 0.26;
+      --haramain-overlay: radial-gradient(circle at center, rgba(11, 19, 16, 0.35) 0%, rgba(11, 19, 16, 0.78) 100%);
     }
 
     * {
@@ -68,22 +70,60 @@
       overflow-x: hidden;
     }
 
-    /* خلفية شفافة كاملة بمشاهد مكة والحج */
-    .kaaba-bg-layer {
+    /* خلفية الحرمين المقسّمة: مكة يمين والمدينة يسار */
+    .haramain-bg-wrapper {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
       z-index: -1;
+      display: flex;
       pointer-events: none;
-      opacity: var(--kaaba-opacity);
-      background-color: transparent;
-      background-image:
-        radial-gradient(circle at 50% 42%, rgba(184, 138, 46, 0.28) 0%, rgba(15, 76, 58, 0.12) 48%, transparent 78%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%230f4c3a' opacity='0.55'%3E%3Ccircle cx='720' cy='430' r='170' stroke-width='2.2' stroke-dasharray='12 10'/%3E%3Ccircle cx='720' cy='430' r='235' stroke-width='1.8' stroke-dasharray='16 12'/%3E%3Ccircle cx='720' cy='430' r='305' stroke-width='1.5' stroke-dasharray='8 14'/%3E%3Ccircle cx='720' cy='430' r='380' stroke-width='1.2'/%3E%3C/g%3E%3Cg opacity='0.35' fill='%230f4c3a'%3E%3Cpath d='M120 740 L120 520 C120 450 180 410 180 370 C180 410 240 450 240 520 L240 740 Z'/%3E%3Crect x='95' y='340' width='16' height='400'/%3E%3Cpolygon points='103,290 92,340 114,340'/%3E%3Cpath d='M1200 740 L1200 520 C1200 450 1260 410 1260 370 C1260 410 1320 450 1320 520 L1320 740 Z'/%3E%3Crect x='1330' y='340' width='16' height='400'/%3E%3Cpolygon points='1338,290 1327,340 1349,340'/%3E%3C/g%3E%3Cg transform='translate(660, 365)'%3E%3Crect x='0' y='0' width='120' height='142' rx='6' fill='%23111815'/%3E%3Crect x='0' y='28' width='120' height='15' fill='%23b88a2e'/%3E%3Crect x='46' y='66' width='24' height='42' rx='3' fill='%23b88a2e'/%3E%3Ccircle cx='12' cy='128' r='7' fill='%23b88a2e'/%3E%3C/g%3E%3Cg fill='%23b88a2e' opacity='0.45'%3E%3Ccircle cx='340' cy='190' r='3'/%3E%3Ccircle cx='1080' cy='210' r='3.5'/%3E%3Ccircle cx='460' cy='680' r='2.5'/%3E%3Ccircle cx='980' cy='660' r='3'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center center;
+      overflow: hidden;
+      background-color: var(--bg-main);
+    }
+
+    .haramain-bg-right,
+    .haramain-bg-left {
+      flex: 1;
+      height: 100%;
       background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: var(--haramain-opacity);
+      filter: contrast(1.05) saturate(1.1);
+    }
+
+    .haramain-bg-right {
+      background-image: url('makkah.jpg');
+      -webkit-mask-image: linear-gradient(to left, black 75%, transparent 100%);
+      mask-image: linear-gradient(to left, black 75%, transparent 100%);
+    }
+
+    .haramain-bg-left {
+      background-image: url('madinah.jpg');
+      -webkit-mask-image: linear-gradient(to right, black 75%, transparent 100%);
+      mask-image: linear-gradient(to right, black 75%, transparent 100%);
+    }
+
+    .haramain-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--haramain-overlay);
+    }
+
+    @media (max-width: 768px) {
+      .haramain-bg-wrapper {
+        flex-direction: column;
+      }
+
+      .haramain-bg-right {
+        -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+      }
+
+      .haramain-bg-left {
+        -webkit-mask-image: linear-gradient(to top, black 75%, transparent 100%);
+        mask-image: linear-gradient(to top, black 75%, transparent 100%);
+      }
     }
 
     .ui-icon {
@@ -391,11 +431,13 @@
     }
 
     .wisdom-banner {
-      background: linear-gradient(135deg, rgba(15, 76, 58, 0.08), rgba(184, 138, 46, 0.11));
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(15, 76, 58, 0.1), rgba(184, 138, 46, 0.14));
       border: 1px solid var(--border);
       border-right: 4px solid var(--accent);
       border-radius: var(--radius);
-      padding: 12px 16px;
+      padding: 13px 16px 17px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -407,16 +449,26 @@
 
     .wisdom-banner:hover {
       border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(15, 76, 58, 0.12), rgba(184, 138, 46, 0.16));
+      background: linear-gradient(135deg, rgba(15, 76, 58, 0.14), rgba(184, 138, 46, 0.2));
     }
 
     .wisdom-banner:active {
       transform: scale(0.992);
     }
 
+    .wisdom-banner.pulse-swap {
+      animation: wisdomSwapPulse 0.35s ease;
+    }
+
+    @keyframes wisdomSwapPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.994); }
+      100% { transform: scale(1); }
+    }
+
     .wisdom-content {
       flex: 1;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .wisdom-tag {
@@ -453,6 +505,22 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    .wisdom-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(184, 138, 46, 0.15);
+    }
+
+    .wisdom-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to left, var(--primary), var(--accent));
+      transition: width 0.1s linear;
     }
 
     .admin-stats-box {
@@ -747,7 +815,12 @@
 </head>
 <body>
 
-  <div class="kaaba-bg-layer" aria-hidden="true"></div>
+  <!-- خلفية الحرمين المقسّمة: مكة يمين والمدينة يسار -->
+  <div class="haramain-bg-wrapper" dir="rtl" aria-hidden="true">
+    <div class="haramain-bg-right"></div>
+    <div class="haramain-bg-left"></div>
+    <div class="haramain-bg-overlay"></div>
+  </div>
 
   <header class="topbar">
     <button type="button" class="brand-btn" id="homeBrandBtn" title="العودة للصفحة الرئيسية">
@@ -900,6 +973,9 @@
       <button type="button" class="next-wisdom-btn" id="nextWisdomBtn" aria-label="الحديث التالي">
         التالي ↻
       </button>
+      <div class="wisdom-progress-track" aria-hidden="true">
+        <div class="wisdom-progress-bar" id="wisdomProgressBar"></div>
+      </div>
     </section>
 
     <div class="admin-stats-box" id="adminStatsBox">
@@ -1298,6 +1374,9 @@
     let progressChartInstance = null;
     let wisdomIndex = 0;
     let wisdomTimerId = null;
+    let wisdomElapsedMs = 0;
+    const WISDOM_DURATION_MS = 10000;
+    const WISDOM_TICK_MS = 100;
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
@@ -1324,8 +1403,8 @@
         document.getElementById('drawerInfoTitle').textContent = '⭐ تنبيه التحديثات الجديدة';
         document.getElementById('drawerInfoBody').innerHTML = `
           <p>• تم تحديث تسجيل الدخول بحساب Google للعمل عبر <strong>signInWithRedirect</strong> داخل المتصفح.</p>
-          <p>• تمت إضافة خلفية شفافة كاملة تستحضر أجواء <strong>مكة المكرمة والحج</strong>.</p>
-          <p>• تمت إضافة <strong>نجمة التحديثات التفاعلية</strong> في الشريط العلوي لإشعارك بأحدث التحسينات.</p>
+          <p>• تمت إضافة خلفية مقسّمة تستحضر أجواء <strong>مكة المكرمة والمدينة المنورة</strong>.</p>
+          <p>• تم تفعيل التفاعل التلقائي واليدوي على شريط الحديث (كل 10 ثوانٍ أو بالضغط).</p>
         `;
         panel.style.display = 'block';
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1333,31 +1412,57 @@
       });
     }
 
-    function renderWisdomItem(index) {
+    function renderWisdomItem(index, pulseBanner = false) {
       const tagEl = document.getElementById('wisdomTag');
       const textEl = document.getElementById('wisdomText');
       const container = document.getElementById('wisdomContent');
+      const bannerEl = document.getElementById('wisdomBanner');
       const item = WISDOM_ITEMS[index];
       if (!item || !tagEl || !textEl || !container) return;
 
+      if (pulseBanner && bannerEl) {
+        bannerEl.classList.remove('pulse-swap');
+        void bannerEl.offsetWidth;
+        bannerEl.classList.add('pulse-swap');
+      }
+
       container.style.opacity = '0';
+      container.style.transform = 'translateY(4px)';
       setTimeout(() => {
         tagEl.textContent = item.tag;
         textEl.textContent = item.text;
         container.style.opacity = '1';
-      }, 160);
+        container.style.transform = 'translateY(0)';
+      }, 150);
     }
 
-    function advanceWisdom() {
+    function setWisdomProgress(percent) {
+      const bar = document.getElementById('wisdomProgressBar');
+      if (bar) {
+        bar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+      }
+    }
+
+    function advanceWisdom(pulseBanner = false) {
       wisdomIndex = (wisdomIndex + 1) % WISDOM_ITEMS.length;
-      renderWisdomItem(wisdomIndex);
+      wisdomElapsedMs = 0;
+      setWisdomProgress(0);
+      renderWisdomItem(wisdomIndex, pulseBanner);
     }
 
     function resetWisdomInterval() {
       if (wisdomTimerId) {
         clearInterval(wisdomTimerId);
       }
-      wisdomTimerId = setInterval(advanceWisdom, 10000);
+      wisdomElapsedMs = 0;
+      setWisdomProgress(0);
+      wisdomTimerId = setInterval(() => {
+        wisdomElapsedMs += WISDOM_TICK_MS;
+        setWisdomProgress((wisdomElapsedMs / WISDOM_DURATION_MS) * 100);
+        if (wisdomElapsedMs >= WISDOM_DURATION_MS) {
+          advanceWisdom(true);
+        }
+      }, WISDOM_TICK_MS);
     }
 
     function initInteractiveWisdomBanner() {
@@ -1366,7 +1471,7 @@
 
       const handleManualChange = (e) => {
         if (e) e.stopPropagation();
-        advanceWisdom();
+        advanceWisdom(true);
         resetWisdomInterval();
       };
 
